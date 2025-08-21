@@ -1,0 +1,17 @@
+{
+  "name": "tidlywiki-markdown-converter",
+  "version": "1.0.0",
+  "description": "Convert markdown files with custom tidly tags to TiddlyWiki HTML",
+  "main": "tidlify.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "marked": "^14.0.0",
+    "cheerio": "^1.0.0",
+    "commander": "^12.0.0"
+  },
+  "devDependencies": {},
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>example</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+.tiddler { background: white; border: 1px solid #ddd; border-radius: 5px; padding: 15px; margin-bottom: 15px; }
+.tiddler-title { font-size: 1.5em; font-weight: bold; color: #333; margin-bottom: 10px; border-bottom: 2px solid #4CAF50; padding-bottom: 5px; }
+.tiddler-content { color: #555; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; }
+.tiddler-link { color: #4CAF50; text-decoration: underline; cursor: pointer; }
+.header { background: #4CAF50; color: white; padding: 20px; margin: -20px -20px 20px -20px; }
+.search-box { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<div class="header">
+<h1>example</h1>
+</div>
+<input type="text" class="search-box" placeholder="Search tiddlers..." onkeyup="searchTiddlers(this.value)">
+<div id="tiddlers-container"></div>
+<div style="display:none;">
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Main">
+<pre>&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;My Knowledge Base&lt;/h1&gt;
+&lt;p&gt;This is the main content of my knowledge base. It will become the &quot;Main&quot; tiddler.&lt;/p&gt;
+&lt;h2&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;Welcome to this example that demonstrates the tidly tag system.&lt;/p&gt;
+[[Programming Languages]]
+
+[[Web Development]]
+
+[[Project Ideas]]
+
+&lt;h2&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;This example demonstrates how nested tidly tags create an interconnected wiki structure. Each tidly tag becomes a separate tiddler, and nested tags are automatically linked.&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="JavaScript">
+<pre>
+JavaScript is a versatile programming language used for:
+- Web development
+- Server-side programming (Node.js)
+- Mobile apps (React Native)
+- Desktop apps (Electron)
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Python">
+<pre>
+Python is known for:
+- Simple, readable syntax
+- Data science and machine learning
+- Web development (Django, Flask)
+- Automation and scripting
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Rust">
+<pre>
+Rust focuses on:
+- Memory safety without garbage collection
+- Performance comparable to C++
+- Concurrent programming
+- Systems programming
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Programming Languages">
+<pre>
+This tiddler contains information about programming languages.
+
+[[JavaScript]]
+
+[[Python]]
+
+[[Rust]]
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="JavaScript">
+<pre>
+JavaScript is a versatile programming language used for:
+- Web development
+- Server-side programming (Node.js)
+- Mobile apps (React Native)
+- Desktop apps (Electron)
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Python">
+<pre>
+Python is known for:
+- Simple, readable syntax
+- Data science and machine learning
+- Web development (Django, Flask)
+- Automation and scripting
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Rust">
+<pre>
+Rust focuses on:
+- Memory safety without garbage collection
+- Performance comparable to C++
+- Concurrent programming
+- Systems programming
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Frontend">
+<pre>
+Frontend technologies include:
+- HTML for structure
+- CSS for styling
+- JavaScript for interactivity
+- Frameworks like React, Vue, Angular
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Backend">
+<pre>
+Backend technologies include:
+- Server-side languages (Node.js, Python, Ruby, PHP)
+- Databases (PostgreSQL, MySQL, MongoDB)
+- APIs (REST, GraphQL)
+- Cloud services (AWS, Google Cloud, Azure)
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Web Development">
+<pre>
+Web development involves creating websites and web applications.
+
+[[Frontend]]
+
+[[Backend]]
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Frontend">
+<pre>
+Frontend technologies include:
+- HTML for structure
+- CSS for styling
+- JavaScript for interactivity
+- Frameworks like React, Vue, Angular
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Backend">
+<pre>
+Backend technologies include:
+- Server-side languages (Node.js, Python, Ruby, PHP)
+- Databases (PostgreSQL, MySQL, MongoDB)
+- APIs (REST, GraphQL)
+- Cloud services (AWS, Google Cloud, Azure)
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Todo App Details">
+<pre>
+A todo app typically includes:
+- Task creation and deletion
+- Mark tasks as complete
+- Filter tasks (all, active, completed)
+- Local storage persistence
+- Optional: User authentication
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Project Ideas">
+<pre>
+Here are some interesting project ideas:
+
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Todo App&lt;/strong&gt; - Classic starter project&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Weather Dashboard&lt;/strong&gt; - API integration practice&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Blog Platform&lt;/strong&gt; - Full-stack development&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Chat Application&lt;/strong&gt; - Real-time communication&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Portfolio Website&lt;/strong&gt; - Showcase your work&lt;/li&gt;
+&lt;/ol&gt;
+[[Todo App Details]]
+</pre>
+</div>
+<div created="20250821012922000" modified="20250821012922000" tags="" title="Todo App Details">
+<pre>
+A todo app typically includes:
+- Task creation and deletion
+- Mark tasks as complete
+- Filter tasks (all, active, completed)
+- Local storage persistence
+- Optional: User authentication
+</pre>
+</div>
+</div>
+<script>
+const tiddlersData = [];
+
+function parseTiddlers() {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(document.documentElement.outerHTML, 'text/html');
+    const divs = doc.querySelectorAll('div[title]');
+    
+    divs.forEach(div => {
+        if (div.hasAttribute('title') && div.hasAttribute('created')) {
+            const pre = div.querySelector('pre');
+            tiddlersData.push({
+                title: div.getAttribute('title'),
+                content: pre ? pre.textContent : div.textContent,
+                created: div.getAttribute('created'),
+                modified: div.getAttribute('modified')
+            });
+        }
+    });
+    
+    renderTiddlers(tiddlersData);
+}
+
+function renderTiddlers(tiddlers) {
+    const container = document.getElementById('tiddlers-container');
+    container.innerHTML = '';
+    
+    tiddlers.forEach(tiddler => {
+        const tiddlerDiv = document.createElement('div');
+        tiddlerDiv.className = 'tiddler';
+        tiddlerDiv.dataset.title = tiddler.title;
+        
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'tiddler-title';
+        titleDiv.textContent = tiddler.title;
+        
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'tiddler-content';
+        contentDiv.innerHTML = parseTiddlerLinks(tiddler.content);
+        
+        tiddlerDiv.appendChild(titleDiv);
+        tiddlerDiv.appendChild(contentDiv);
+        container.appendChild(tiddlerDiv);
+    });
+}
+
+function parseTiddlerLinks(content) {
+    return content.replace(/\[\[([^\]]+)\]\]/g, (match, title) => {
+        return '<span class="tiddler-link" onclick="scrollToTiddler(\'' + title + '\')">' + title + '</span>';
+    });
+}
+
+function scrollToTiddler(title) {
+    const tiddler = document.querySelector('.tiddler[data-title="' + title + '"]');
+    if (tiddler) {
+        tiddler.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        tiddler.style.boxShadow = '0 0 10px #4CAF50';
+        setTimeout(() => {
+            tiddler.style.boxShadow = '';
+        }, 2000);
+    }
+}
+
+function searchTiddlers(query) {
+    const filtered = tiddlersData.filter(tiddler => 
+        tiddler.title.toLowerCase().includes(query.toLowerCase()) ||
+        tiddler.content.toLowerCase().includes(query.toLowerCase())
+    );
+    renderTiddlers(filtered);
+}
+
+document.addEventListener('DOMContentLoaded', parseTiddlers);
+</script>
+</body>
+</html>
