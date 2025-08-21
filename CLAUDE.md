@@ -14,10 +14,12 @@ node tidlify.js <filename>
 ```
 
 The command:
+- Looks for markdown files in the `in/` directory
 - Accepts a markdown filename (with or without .md extension)
-- Generates an HTML file with the same base name
+- Generates an HTML file in the `out/` directory with the same base name
 - Converts `<tidly title="Title">content</tidly>` tags into tiddlers
 - Supports nested tidly tags, creating linked tiddlers
+- Automatically creates `in/` and `out/` directories if they don't exist
 
 ## Commands
 

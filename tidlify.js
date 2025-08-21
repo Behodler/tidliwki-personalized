@@ -176,15 +176,31 @@ document.addEventListener('DOMContentLoaded', parseTiddlers);
     }
 
     convertFile(inputFile) {
-        const outputFile = inputFile.replace(/\.md$/i, '.html');
+        // Ensure input and output directories exist
+        const inDir = path.join(process.cwd(), 'in');
+        const outDir = path.join(process.cwd(), 'out');
         
-        if (!fs.existsSync(inputFile)) {
-            console.error(`Error: File '${inputFile}' not found.`);
+        if (!fs.existsSync(inDir)) {
+            fs.mkdirSync(inDir, { recursive: true });
+        }
+        if (!fs.existsSync(outDir)) {
+            fs.mkdirSync(outDir, { recursive: true });
+        }
+        
+        // Build full input path
+        const fullInputPath = path.join(inDir, inputFile);
+        
+        // Build output path with .html extension
+        const baseFileName = path.basename(inputFile, path.extname(inputFile));
+        const outputFile = path.join(outDir, baseFileName + '.html');
+        
+        if (!fs.existsSync(fullInputPath)) {
+            console.error(`Error: File '${fullInputPath}' not found.`);
             return false;
         }
 
         try {
-            const markdown = fs.readFileSync(inputFile, 'utf8');
+            const markdown = fs.readFileSync(fullInputPath, 'utf8');
             this.tiddlers = [];
             const tiddlers = this.parseMarkdown(markdown);
             
@@ -192,7 +208,7 @@ document.addEventListener('DOMContentLoaded', parseTiddlers);
             const html = this.generateTiddlyWiki(tiddlers, baseTitle);
             
             fs.writeFileSync(outputFile, html);
-            console.log(`Successfully converted '${inputFile}' to '${outputFile}'`);
+            console.log(`Successfully converted '${fullInputPath}' to '${outputFile}'`);
             console.log(`Created ${tiddlers.length} tiddler(s)`);
             return true;
         } catch (error) {
