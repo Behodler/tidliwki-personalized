@@ -73,14 +73,14 @@ body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
 .tiddler { background: white; border: 1px solid #ddd; border-radius: 5px; padding: 15px; margin-bottom: 15px; }
 .tiddler-title { font-size: 1.5em; font-weight: bold; color: #333; margin-bottom: 10px; border-bottom: 2px solid #4CAF50; padding-bottom: 5px; }
 .tiddler-content { color: #555; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word; }
-.tiddler-content h1, .tiddler-content h2, .tiddler-content h3, .tiddler-content h4, .tiddler-content h5, .tiddler-content h6 { margin-top: 8px; margin-bottom: 8px; font-weight: bold; }
+.tiddler-content h1, .tiddler-content h2, .tiddler-content h3, .tiddler-content h4, .tiddler-content h5, .tiddler-content h6 { margin-top: 0; margin-bottom: 0; font-weight: bold; }
 .tiddler-content h1 { font-size: 1.5em; }
 .tiddler-content h2 { font-size: 1.3em; }
 .tiddler-content h3 { font-size: 1.2em; }
 .tiddler-content h4 { font-size: 1.1em; }
 .tiddler-content h5 { font-size: 1.05em; }
 .tiddler-content h6 { font-size: 1em; }
-.tiddler-content p { margin-top: 4px; margin-bottom: 4px; }
+.tiddler-content p { margin-top: 0; margin-bottom: 0; }
 .tiddler-content ul, .tiddler-content ol { margin-top: 6px; margin-bottom: 6px; padding-left: 20px; }
 .tiddler-content li { margin-bottom: 2px; }
 .tiddler-link { color: #4CAF50; text-decoration: underline; cursor: pointer; }
@@ -90,8 +90,8 @@ body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
 @media (max-width: 768px) {
   body { margin: 10px; }
   .header { padding: 15px; margin: -10px -10px 15px -10px; }
-  .tiddler { padding: 12px; margin-bottom: 12px; }
-  .tiddler-title { font-size: 1.3em; margin-bottom: 8px; }
+  .tiddler { padding: 0; margin-bottom: 0; }
+  .tiddler-title { font-size: 1.3em; margin-bottom: 0; }
   .tiddler-content h1 { font-size: 1.3em; }
   .tiddler-content h2 { font-size: 1.2em; }
   .tiddler-content h3 { font-size: 1.15em; }
@@ -99,7 +99,7 @@ body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
 }
 @media (max-width: 480px) {
   body { margin: 8px; }
-  .header { padding: 12px; margin: -8px -8px 12px -8px; }
+  .header { padding: 0; margin: -8px -8px 0 -8px; }
   .tiddler { padding: 10px; margin-bottom: 10px; }
   .tiddler-title { font-size: 1.2em; margin-bottom: 6px; }
   .search-box { font-size: 14px; padding: 8px; }
