@@ -86,6 +86,7 @@ body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
 .tiddler-link { color: #4CAF50; text-decoration: underline; cursor: pointer; }
 .header { background: #4CAF50; color: white; padding: 20px; margin: -20px -20px 20px -20px; }
 .search-box { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 20px; }
+
 /* Responsive design for mobile and tablet */
 @media (max-width: 768px) {
   body { margin: 10px; }
@@ -105,111 +106,46 @@ body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
   .search-box { font-size: 14px; padding: 8px; }
 }
 
-/* Popup Overlay Styles */
-.tiddler-popup {
-  position: absolute;
-  background: white;
-  border: 2px solid #4CAF50;
-  border-radius: 8px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(0, 0, 0, 0.1);
-  padding: 15px;
-  max-width: 400px;
-  max-height: 300px;
-  overflow-y: auto;
-  z-index: 10000;
-  display: none;
-  opacity: 0;
-  transform: translateY(-10px);
-  transition: all 0.2s ease-in-out;
-  font-family: Arial, sans-serif;
-  line-height: 1.4;
+/* Back navigation styles */
+.back-nav {
+  display: inline-flex;
+  align-items: center;
+  color: #4CAF50;
+  text-decoration: none;
+  font-size: 0.9em;
+  margin-bottom: 10px;
+  padding: 4px 8px;
+  border: 1px solid #4CAF50;
+  border-radius: 4px;
+  background: rgba(76, 175, 80, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.tiddler-popup.show {
-  display: block;
-  opacity: 1;
+.back-nav:hover {
+  background: rgba(76, 175, 80, 0.2);
+  transform: translateY(-1px);
+}
+
+.back-nav:active {
   transform: translateY(0);
 }
 
-.tiddler-popup-title {
-  font-size: 1.2em;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 8px;
-  border-bottom: 2px solid #4CAF50;
-  padding-bottom: 4px;
+.back-nav-arrow {
+  font-size: 1.1em;
+  margin-right: 4px;
 }
 
-.tiddler-popup-content {
-  color: #555;
-  white-space: pre-wrap;
-  word-wrap: break-word;
+/* Tiddler section styles */
+.tiddler-section {
+  scroll-margin-top: 20px;
 }
 
-.tiddler-popup-content h1, .tiddler-popup-content h2, .tiddler-popup-content h3,
-.tiddler-popup-content h4, .tiddler-popup-content h5, .tiddler-popup-content h6 {
-  margin-top: 0;
-  margin-bottom: 4px;
-  font-weight: bold;
-}
-
-.tiddler-popup-content h1 { font-size: 1.3em; }
-.tiddler-popup-content h2 { font-size: 1.2em; }
-.tiddler-popup-content h3 { font-size: 1.1em; }
-.tiddler-popup-content h4, .tiddler-popup-content h5, .tiddler-popup-content h6 { font-size: 1em; }
-
-.tiddler-popup-content p { margin-top: 0; margin-bottom: 4px; }
-.tiddler-popup-content ul, .tiddler-popup-content ol {
-  margin-top: 4px;
-  margin-bottom: 4px;
-  padding-left: 16px;
-}
-.tiddler-popup-content li { margin-bottom: 1px; }
-
-.tiddler-link.popup-active {
-  background-color: rgba(76, 175, 80, 0.1);
+/* Highlight active link */
+.tiddler-link.active {
+  background-color: rgba(76, 175, 80, 0.2);
   border-radius: 3px;
   padding: 1px 3px;
-}
-
-/* Mobile responsiveness for popups */
-@media (max-width: 768px) {
-  .tiddler-popup {
-    max-width: 90vw;
-    max-height: 50vh;
-    font-size: 14px;
-  }
-  
-  .tiddler-popup-title {
-    font-size: 1.1em;
-  }
-}
-
-@media (max-width: 480px) {
-  .tiddler-popup {
-    max-width: 95vw;
-    max-height: 60vh;
-    padding: 12px;
-    font-size: 13px;
-  }
-  
-  .tiddler-popup-title {
-    font-size: 1em;
-    margin-bottom: 6px;
-  }
-}
-
-/* Touch device indicators */
-.tiddler-link {
-  position: relative;
-}
-
-@media (hover: none) and (pointer: coarse) {
-  .tiddler-link::after {
-    content: " 👆";
-    font-size: 0.8em;
-    opacity: 0.6;
-  }
 }
 
 /* Search results styling */
@@ -266,19 +202,16 @@ body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
 </div>
 <input type="text" class="search-box" placeholder="Search tiddlers..." onkeyup="searchTiddlers(this.value)">
 <div id="main-content"></div>
+<div id="tiddler-sections"></div>
 <div style="display:none;">
 ${tiddlerDivs}
 </div>
 <script>
 const tiddlersData = [];
-let currentPopup = null;
-let hoverTimer = null;
-let isTouch = false;
+const navigationHistory = [];
 
-// Feature detection for touch devices
-function detectTouch() {
-    return 'ontouchstart' in window || navigator.maxTouchPoints > 0 || navigator.msMaxTouchPoints > 0;
-}
+// Navigation memory to track where users came from
+let currentSourceElement = null;
 
 function parseTiddlers() {
     const parser = new DOMParser();
@@ -298,7 +231,7 @@ function parseTiddlers() {
     });
     
     renderMainContent();
-    setupPopupHandlers();
+    setupNavigationHandlers();
 }
 
 function renderMainContent() {
@@ -308,6 +241,38 @@ function renderMainContent() {
     if (mainTiddler) {
         container.innerHTML = parseTiddlerLinks(mainTiddler.content);
     }
+    
+    // Render all tiddler sections
+    renderTiddlerSections();
+}
+
+function renderTiddlerSections() {
+    const container = document.getElementById('tiddler-sections');
+    const otherTiddlers = tiddlersData.filter(t => t.title !== 'Main');
+    
+    const sections = otherTiddlers.map(tiddler => {
+        return '<div class="tiddler tiddler-section" id="tiddler-' + encodeURIComponent(tiddler.title) + '">' +
+            '<div class="back-nav" data-action="back" style="display: none;">' +
+                '<span class="back-nav-arrow">↑</span>' +
+                '<span>Back</span>' +
+            '</div>' +
+            '<div class="tiddler-title">' + escapeHtml(tiddler.title) + '</div>' +
+            '<div class="tiddler-content">' + parseTiddlerLinks(tiddler.content) + '</div>' +
+        '</div>';
+    }).join('');
+    
+    container.innerHTML = sections;
+}
+
+function escapeHtml(text) {
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
 }
 
 function parseTiddlerLinks(content) {
@@ -316,200 +281,88 @@ function parseTiddlerLinks(content) {
     });
 }
 
-function setupPopupHandlers() {
-    isTouch = detectTouch();
+function setupNavigationHandlers() {
+    // Use event delegation for tiddler links
+    document.addEventListener('click', handleTiddlerClick);
     
-    // Use event delegation for better performance
-    document.addEventListener('mouseenter', handleMouseEnter, true);
-    document.addEventListener('mouseleave', handleMouseLeave, true);
-    document.addEventListener('click', handleClick, true);
-    document.addEventListener('keydown', handleKeydown);
-    
-    // Handle window resize for repositioning
-    window.addEventListener('resize', debounce(repositionCurrentPopup, 100));
+    // Handle back navigation
+    document.addEventListener('click', handleBackNavigation);
 }
 
-function handleMouseEnter(e) {
-    if (isTouch) return; // Skip hover on touch devices
-    
-    const link = e.target.closest('.tiddler-link');
-    if (!link) return;
-    
-    clearTimeout(hoverTimer);
-    hoverTimer = setTimeout(() => {
-        showPopup(link);
-    }, 300); // 300ms hover delay
-}
-
-function handleMouseLeave(e) {
-    if (isTouch) return;
-    
-    const link = e.target.closest('.tiddler-link');
-    if (!link) return;
-    
-    clearTimeout(hoverTimer);
-    
-    // Check if mouse is moving to popup
-    setTimeout(() => {
-        if (currentPopup && !currentPopup.matches(':hover') && !link.matches(':hover')) {
-            hidePopup();
-        }
-    }, 100);
-}
-
-function handleClick(e) {
+function handleTiddlerClick(e) {
     const link = e.target.closest('.tiddler-link');
     
     if (link) {
+        const tiddlerTitle = link.dataset.tiddler;
+        const tiddlerElement = document.getElementById('tiddler-' + encodeURIComponent(tiddlerTitle));
+        
+        if (tiddlerElement) {
+            // Store the source element for back navigation
+            currentSourceElement = link;
+            
+            // Remove active class from all links
+            document.querySelectorAll('.tiddler-link.active').forEach(l => l.classList.remove('active'));
+            
+            // Add active class to current link
+            link.classList.add('active');
+            
+            // Show back navigation in the target tiddler
+            const backNav = tiddlerElement.querySelector('.back-nav');
+            if (backNav) {
+                backNav.style.display = 'inline-flex';
+            }
+            
+            // Smooth scroll to tiddler
+            tiddlerElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // Add to navigation history
+            navigationHistory.push({
+                sourceElement: link,
+                targetElement: tiddlerElement,
+                timestamp: Date.now()
+            });
+        }
+    }
+}
+
+function handleBackNavigation(e) {
+    if (e.target.closest('.back-nav')) {
         e.preventDefault();
-        e.stopPropagation();
         
-        if (isTouch) {
-            // Toggle popup on touch devices
-            if (currentPopup && currentPopup.dataset.tiddler === link.dataset.tiddler) {
-                hidePopup();
-            } else {
-                showPopup(link);
-            }
-        } else {
-            // On desktop, click shows persistent popup
-            showPopup(link, true);
-        }
-        return;
-    }
-    
-    // Click outside closes popup
-    if (currentPopup && !e.target.closest('.tiddler-popup')) {
-        hidePopup();
-    }
-}
-
-function handleKeydown(e) {
-    if (e.key === 'Escape' && currentPopup) {
-        hidePopup();
-    }
-}
-
-function showPopup(linkElement, persistent = false) {
-    const tiddlerTitle = linkElement.dataset.tiddler;
-    const tiddler = tiddlersData.find(t => t.title === tiddlerTitle);
-    
-    if (!tiddler) return;
-    
-    // Remove existing popup
-    hidePopup();
-    
-    // Create popup element
-    const popup = document.createElement('div');
-    popup.className = 'tiddler-popup';
-    popup.dataset.tiddler = tiddlerTitle;
-    popup.setAttribute('role', 'tooltip');
-    popup.setAttribute('aria-live', 'polite');
-    
-    const title = document.createElement('div');
-    title.className = 'tiddler-popup-title';
-    title.textContent = tiddler.title;
-    
-    const content = document.createElement('div');
-    content.className = 'tiddler-popup-content';
-    content.innerHTML = parseTiddlerLinks(tiddler.content);
-    
-    popup.appendChild(title);
-    popup.appendChild(content);
-    document.body.appendChild(popup);
-    
-    // Position popup
-    positionPopup(popup, linkElement);
-    
-    // Show popup with animation
-    requestAnimationFrame(() => {
-        popup.classList.add('show');
-    });
-    
-    // Add active state to link
-    linkElement.classList.add('popup-active');
-    
-    currentPopup = popup;
-    
-    // Auto-hide for hover (not persistent)
-    if (!persistent && !isTouch) {
-        popup.addEventListener('mouseenter', () => clearTimeout(hoverTimer));
-        popup.addEventListener('mouseleave', () => {
+        if (currentSourceElement) {
+            // Remove active class from current link
+            document.querySelectorAll('.tiddler-link.active').forEach(l => l.classList.remove('active'));
+            
+            // Hide all back navigation buttons
+            document.querySelectorAll('.back-nav').forEach(nav => {
+                nav.style.display = 'none';
+            });
+            
+            // Smooth scroll back to source element
+            currentSourceElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+            
+            // Brief highlight of the source element
+            currentSourceElement.classList.add('active');
             setTimeout(() => {
-                if (!linkElement.matches(':hover')) {
-                    hidePopup();
+                if (currentSourceElement) {
+                    currentSourceElement.classList.remove('active');
                 }
-            }, 100);
-        });
-    }
-}
-
-function positionPopup(popup, linkElement) {
-    const linkRect = linkElement.getBoundingClientRect();
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-    
-    // Initial positioning below the link
-    let top = linkRect.bottom + window.scrollY + 8;
-    let left = linkRect.left + window.scrollX;
-    
-    // Temporarily show popup to measure dimensions
-    popup.style.visibility = 'hidden';
-    popup.style.display = 'block';
-    const popupRect = popup.getBoundingClientRect();
-    popup.style.display = 'none';
-    popup.style.visibility = 'visible';
-    
-    // Adjust horizontal position if popup would overflow right edge
-    if (left + popupRect.width > viewportWidth - 20) {
-        left = viewportWidth - popupRect.width - 20;
-    }
-    
-    // Adjust horizontal position if popup would overflow left edge
-    if (left < 20) {
-        left = 20;
-    }
-    
-    // Adjust vertical position if popup would overflow bottom edge
-    if (top + popupRect.height > viewportHeight + window.scrollY - 20) {
-        // Position above the link instead
-        top = linkRect.top + window.scrollY - popupRect.height - 8;
-        
-        // If still overflowing top, position within viewport
-        if (top < window.scrollY + 20) {
-            top = window.scrollY + 20;
-        }
-    }
-    
-    popup.style.left = left + 'px';
-    popup.style.top = top + 'px';
-}
-
-function hidePopup() {
-    if (currentPopup) {
-        // Remove active state from link
-        const activeLink = document.querySelector('.tiddler-link.popup-active');
-        if (activeLink) {
-            activeLink.classList.remove('popup-active');
-        }
-        
-        currentPopup.classList.remove('show');
-        setTimeout(() => {
-            if (currentPopup && currentPopup.parentNode) {
-                currentPopup.parentNode.removeChild(currentPopup);
+            }, 2000);
+            
+            // Update navigation history
+            if (navigationHistory.length > 0) {
+                navigationHistory.pop();
+                currentSourceElement = navigationHistory.length > 0 ? 
+                    navigationHistory[navigationHistory.length - 1].sourceElement : null;
+            } else {
+                currentSourceElement = null;
             }
-            currentPopup = null;
-        }, 200);
-    }
-    
-    clearTimeout(hoverTimer);
-}
-
-function repositionCurrentPopup() {
-    if (currentPopup) {
-        const activeLink = document.querySelector('.tiddler-link.popup-active');
-        if (activeLink) {
-            positionPopup(currentPopup, activeLink);
         }
     }
 }
