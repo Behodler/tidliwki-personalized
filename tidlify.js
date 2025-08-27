@@ -69,11 +69,55 @@ class TidlyConverter {
 <meta charset="utf-8">
 <title>${originalTitle}</title>
 <style>
-body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
-.tiddler { background: white; border: 1px solid #ddd; border-radius: 5px; padding: 15px; margin-bottom: 15px; }
-.tiddler-title { font-size: 1.5em; font-weight: bold; color: #333; margin-bottom: 10px; border-bottom: 2px solid #4CAF50; padding-bottom: 5px; }
-.tiddler-content { color: #555; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word; }
-.tiddler-content h1, .tiddler-content h2, .tiddler-content h3, .tiddler-content h4, .tiddler-content h5, .tiddler-content h6 { margin-top: 0; margin-bottom: 0; font-weight: bold; }
+:root {
+    --behodler-primary: #9A76FF;
+    --behodler-dark-bg: #18152a;
+    --behodler-darker-bg: #1a172a;
+    --behodler-light-purple: #EEE9FD;
+    --behodler-muted-purple: #9A8BB0;
+    --behodler-white: #ffffff;
+    --behodler-border: rgba(154, 118, 255, 0.2);
+    --behodler-hover: rgba(154, 118, 255, 0.1);
+}
+
+body { 
+    font-family: Arial, sans-serif; 
+    margin: 20px; 
+    background: var(--behodler-dark-bg);
+    color: var(--behodler-light-purple);
+}
+
+.tiddler { 
+    background: var(--behodler-darker-bg); 
+    border: 1px solid var(--behodler-border); 
+    border-radius: 8px; 
+    padding: 20px; 
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(154, 118, 255, 0.1);
+}
+
+.tiddler-title { 
+    font-size: 1.5em; 
+    font-weight: bold; 
+    color: var(--behodler-primary); 
+    margin-bottom: 10px; 
+    border-bottom: 2px solid var(--behodler-primary); 
+    padding-bottom: 5px; 
+}
+
+.tiddler-content { 
+    color: var(--behodler-light-purple); 
+    line-height: 1.4; 
+    white-space: pre-wrap; 
+    word-wrap: break-word; 
+}
+
+.tiddler-content h1, .tiddler-content h2, .tiddler-content h3, .tiddler-content h4, .tiddler-content h5, .tiddler-content h6 { 
+    margin-top: 0; 
+    margin-bottom: 0; 
+    font-weight: bold; 
+    color: var(--behodler-primary);
+}
 .tiddler-content h1 { font-size: 1.5em; }
 .tiddler-content h2 { font-size: 1.3em; }
 .tiddler-content h3 { font-size: 1.2em; }
@@ -83,9 +127,50 @@ body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
 .tiddler-content p { margin-top: 0; margin-bottom: 0; }
 .tiddler-content ul, .tiddler-content ol { margin-top: 6px; margin-bottom: 6px; padding-left: 20px; }
 .tiddler-content li { margin-bottom: 2px; }
-.tiddler-link { color: #4CAF50; text-decoration: underline; cursor: pointer; }
-.header { background: #4CAF50; color: white; padding: 20px; margin: -20px -20px 20px -20px; }
-.search-box { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 20px; }
+
+.tiddler-link { 
+    color: var(--behodler-primary); 
+    text-decoration: none; 
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.tiddler-link:hover {
+    background: var(--behodler-hover);
+    color: var(--behodler-light-purple);
+}
+
+.header { 
+    background: linear-gradient(135deg, var(--behodler-primary) 0%, var(--behodler-muted-purple) 100%);
+    color: var(--behodler-white); 
+    padding: 30px 20px; 
+    margin: -20px -20px 30px -20px;
+    box-shadow: 0 4px 20px rgba(154, 118, 255, 0.3);
+}
+
+.search-box { 
+    width: 100%; 
+    padding: 12px; 
+    font-size: 16px; 
+    border: 1px solid var(--behodler-border); 
+    border-radius: 8px; 
+    margin-bottom: 20px;
+    background: var(--behodler-darker-bg);
+    color: var(--behodler-light-purple);
+    transition: all 0.3s ease;
+}
+
+.search-box:focus {
+    outline: none;
+    border-color: var(--behodler-primary);
+    box-shadow: 0 0 0 3px rgba(154, 118, 255, 0.1);
+}
+
+.search-box::placeholder {
+    color: var(--behodler-muted-purple);
+}
 
 /* Responsive design for mobile and tablet */
 @media (max-width: 768px) {
@@ -110,21 +195,22 @@ body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
 .back-nav {
   display: inline-flex;
   align-items: center;
-  color: #4CAF50;
+  color: var(--behodler-primary);
   text-decoration: none;
   font-size: 0.9em;
   margin-bottom: 10px;
-  padding: 4px 8px;
-  border: 1px solid #4CAF50;
-  border-radius: 4px;
-  background: rgba(76, 175, 80, 0.1);
+  padding: 6px 12px;
+  border: 1px solid var(--behodler-primary);
+  border-radius: 6px;
+  background: var(--behodler-hover);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .back-nav:hover {
-  background: rgba(76, 175, 80, 0.2);
+  background: rgba(154, 118, 255, 0.2);
   transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(154, 118, 255, 0.3);
 }
 
 .back-nav:active {
@@ -143,33 +229,35 @@ body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
 
 /* Highlight active link */
 .tiddler-link.active {
-  background-color: rgba(76, 175, 80, 0.2);
+  background-color: rgba(154, 118, 255, 0.2);
   border-radius: 3px;
   padding: 1px 3px;
+  color: var(--behodler-white);
 }
 
 /* Search results styling */
 .search-result {
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 5px;
+  background: var(--behodler-darker-bg);
+  border: 1px solid var(--behodler-border);
+  border-radius: 8px;
   padding: 10px;
   margin-bottom: 10px;
 }
 
 .search-result strong {
-  color: #333;
+  color: var(--behodler-primary);
 }
 
 /* Main content styling */
 #main-content {
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  padding: 15px;
+  background: var(--behodler-darker-bg);
+  border: 1px solid var(--behodler-border);
+  border-radius: 8px;
+  padding: 20px;
   margin-bottom: 15px;
-  color: #555;
+  color: var(--behodler-light-purple);
   line-height: 1.4;
+  box-shadow: 0 2px 10px rgba(154, 118, 255, 0.1);
 }
 
 #main-content h1, #main-content h2, #main-content h3,
@@ -177,7 +265,7 @@ body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
   margin-top: 0;
   margin-bottom: 10px;
   font-weight: bold;
-  color: #333;
+  color: var(--behodler-primary);
 }
 
 #main-content h1 { font-size: 1.5em; }
